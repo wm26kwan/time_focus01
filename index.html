@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ee" />
+    <meta name="description" content="一个简洁的番茄专注计时器，支持专注、短休息、长休息和今日专注统计。" />
+    <title>番茄专注</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="focus">
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>番茄专注</span>
+        </div>
+        <p class="tagline">一次只做一件事</p>
+      </header>
+
+      <section class="timer-card" aria-labelledby="timer-heading">
+        <h1 id="timer-heading" class="sr-only">番茄专注计时器</h1>
+
+        <div class="mode-switch" role="group" aria-label="计时模式">
+          <button class="mode-button is-active" type="button" data-mode="focus" aria-pressed="true">专注</button>
+          <button class="mode-button" type="button" data-mode="short" aria-pressed="false">短休息</button>
+          <button class="mode-button" type="button" data-mode="long" aria-pressed="false">长休息</button>
+        </div>
+
+        <div class="dial-wrap">
+          <svg class="dial" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="dial-track" cx="120" cy="120" r="106"></circle>
+            <circle class="dial-progress" id="dial-progress" cx="120" cy="120" r="106"></circle>
+          </svg>
+          <div class="dial-content">
+            <p class="dial-label" id="mode-label">专注时间</p>
+            <p class="time" id="time">25:00</p>
+            <p class="dial-hint" id="status-text">准备开始</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="toggle" type="button">
+            <span class="btn-icon" id="toggle-icon" aria-hidden="true">▶</span>
+            <span id="toggle-text">开始</span>
+          </button>
+          <button class="btn btn-secondary" id="reset" type="button">重置</button>
+        </div>
+
+        <details class="settings" id="settings">
+          <summary>自定义时长<span class="settings-chevron" aria-hidden="true">⌄</span></summary>
+          <form id="settings-form" novalidate>
+            <div class="duration-fields">
+              <label class="duration-field">
+                <span>专注</span>
+                <span class="input-wrap">
+                  <input id="focus-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" required />
+                  <span>分钟</span>
+                </span>
+              </label>
+              <label class="duration-field">
+                <span>短休息</span>
+                <span class="input-wrap">
+                  <input id="short-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" required />
+                  <span>分钟</span>
+                </span>
+              </label>
+              <label class="duration-field">
+                <span>长休息</span>
+                <span class="input-wrap">
+                  <input id="long-minutes" type="number" min="1" max="180" step="1" inputmode="numeric" required />
+                  <span>分钟</span>
+                </span>
+              </label>
+            </div>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-small" type="submit">保存设置</button>
+              <button class="btn btn-text" id="restore-defaults" type="button">恢复默认</button>
+            </div>
+          </form>
+        </details>
+      </section>
+
+      <section class="stats-card" aria-labelledby="stats-title">
+        <div class="stats-heading">
+          <h2 id="stats-title">今日专注</h2>
+          <span class="stats-date" id="today-date"></span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-value" id="focus-count">0</span>
+            <span class="stat-label">完成番茄</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="today-focus-minutes">0</span>
+            <span class="stat-label">专注分钟</span>
+          </div>
+        </div>
+        <p class="stats-note" id="cycle-note">完成 4 个番茄后进入长休息</p>
+      </section>
+
+      <p class="footer-note">数据仅保存在当前浏览器中</p>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
